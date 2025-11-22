@@ -1,0 +1,16 @@
+def mark_attendance(uid, name):
+    now = datetime.now()
+    date = now.strftime("%Y-%m-%d")
+    time = now.strftime("%H:%M:%S")
+
+    # If file is empty → write header once
+    file_empty = not os.path.exists(ATT_FILE) or os.path.getsize(ATT_FILE) == 0
+
+    with open(ATT_FILE, "a", newline="") as f:
+        writer = csv.writer(f)
+        
+        if file_empty:
+            writer.writerow(["user_id", "name", "date", "time", "status"])
+        
+        writer.writerow([uid, name, date, time, "Present"])
+
